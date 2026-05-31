@@ -16,7 +16,9 @@
   home.stateVersion = "26.05"; # Please read the comment before changing.
 
   imports = [
+    ./direnv.nix
     ./git.nix
+    ./zsh.nix
   ];
 
   # The home.packages option allows you to install Nix packages into your
