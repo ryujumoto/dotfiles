@@ -17,6 +17,8 @@
       pkgs = nixpkgs.legacyPackages.${system};
     in
     {
+      formatter.${system} = pkgs.nixfmt-tree;
+
       homeConfigurations."ryuju" = home-manager.lib.homeManagerConfiguration {
         inherit pkgs;
 
