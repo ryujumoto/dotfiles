@@ -19,6 +19,7 @@
     ./direnv.nix
     ./git.nix
     ./go.nix
+    ./pnpm.nix
     ./zsh.nix
   ];
 
