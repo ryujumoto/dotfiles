@@ -17,6 +17,7 @@
 
   imports = [
     ./direnv.nix
+    ./gh.nix
     ./git.nix
     ./go.nix
     ./pnpm.nix
