@@ -20,6 +20,7 @@
     ./direnv.nix
     ./gh.nix
     ./git.nix
+    ./gnumake.nix
     ./go.nix
     ./pnpm.nix
     ./protobuf.nix
