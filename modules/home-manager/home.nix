@@ -22,6 +22,7 @@
     ./git.nix
     ./go.nix
     ./pnpm.nix
+    ./protobuf.nix
     ./tree.nix
     ./zsh.nix
   ];
