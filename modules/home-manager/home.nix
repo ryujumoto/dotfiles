@@ -16,6 +16,7 @@
   };
 
   imports = [
+    ./deno.nix
     ./direnv.nix
     ./gh.nix
     ./git.nix
