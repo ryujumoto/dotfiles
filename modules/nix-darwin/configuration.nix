@@ -18,5 +18,6 @@
   imports = [
     ./home-manager
     ./security
+    ./system
   ];
 }
