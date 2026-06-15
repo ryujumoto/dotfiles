@@ -9,7 +9,7 @@
   };
   system = {
     stateVersion = 7;
-    primaryUser = "Ryuju Matsumoto";
+    primaryUser = "ryuju";
     configurationRevision = self.rev or self.dirtyRev or null;
   };
   nix.enable = false;
@@ -17,5 +17,6 @@
 
   imports = [
     ./home-manager
+    ./security
   ];
 }
