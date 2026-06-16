@@ -9,6 +9,7 @@
       };
       finder = {
         FXDefaultSearchScope = "SCcf"; # change the default search scope
+        FXPreferredViewStyle = "Nlsv"; # change the default finder view
       };
     };
   };
