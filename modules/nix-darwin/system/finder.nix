@@ -10,6 +10,7 @@
       finder = {
         FXDefaultSearchScope = "SCcf"; # change the default search scope
         FXPreferredViewStyle = "Nlsv"; # change the default finder view
+        ShowPathbar = true; # show path breadcrumbs in finder windows
       };
     };
   };
