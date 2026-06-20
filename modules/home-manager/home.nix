@@ -16,6 +16,7 @@
   };
 
   imports = [
+    ./claude-code.nix
     ./deno.nix
     ./direnv.nix
     ./gh.nix
