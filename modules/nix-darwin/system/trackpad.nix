@@ -3,7 +3,7 @@
 {
   system = {
     defaults = {
-      NSGlobalDomain= {
+      NSGlobalDomain = {
         "com.apple.swipescrolldirection" = false; # whether to enable “Natural” scrolling direction
       };
     };
