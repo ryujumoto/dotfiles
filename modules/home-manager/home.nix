@@ -23,6 +23,7 @@
     ./git.nix
     ./gnumake.nix
     ./go.nix
+    ./nodejs.nix
     ./pnpm.nix
     ./protobuf.nix
     ./tree.nix
