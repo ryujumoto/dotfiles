@@ -9,5 +9,8 @@
       cleanup = "uninstall";
       upgrade = true;
     };
+    casks = [
+      "google-chrome"
+    ];
   };
 }
