@@ -17,6 +17,7 @@
 
   imports = [
     ./home-manager
+    ./homebrew
     ./security
     ./system
   ];
