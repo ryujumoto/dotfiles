@@ -10,6 +10,7 @@
       upgrade = true;
     };
     casks = [
+      "docker-desktop"
       "google-chrome"
     ];
   };
