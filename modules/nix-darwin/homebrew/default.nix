@@ -12,6 +12,7 @@
     casks = [
       "docker-desktop"
       "google-chrome"
+      "ghostty"
       "obsidian"
       "slack"
     ];
