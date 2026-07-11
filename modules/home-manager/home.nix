@@ -22,6 +22,7 @@
     ./gh.nix
     ./git.nix
     ./gnumake.nix
+    ./ghostty
     ./go.nix
     ./nodejs.nix
     ./pnpm.nix
