@@ -16,5 +16,8 @@
       "obsidian"
       "slack"
     ];
+    masApps = {
+      "Amazon Kindle" = 302584613;
+    };
   };
 }
