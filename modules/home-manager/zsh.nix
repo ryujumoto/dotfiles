@@ -7,6 +7,9 @@
       enable = true;
     };
     enableCompletion = true;
+    history = {
+      ignoreAllDups = true;
+    };
     sessionVariables = {
       EDITOR = "vim";
     };
