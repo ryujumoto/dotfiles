@@ -18,6 +18,8 @@
     ];
     masApps = {
       "Amazon Kindle" = 302584613;
+      "Keynote" = 409183694;
+      "LINE" = 539883307;
     };
   };
 }
