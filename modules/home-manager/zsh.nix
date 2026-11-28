@@ -6,5 +6,8 @@
     sessionVariables = {
       EDITOR = "vim";
     };
+    syntaxHighlighting = {
+      enable = true;
+    };
   };
 }
