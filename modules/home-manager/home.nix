@@ -19,6 +19,7 @@
     ./claude-code.nix
     ./deno.nix
     ./direnv.nix
+    ./fzf.nix
     ./gh.nix
     ./git.nix
     ./gnumake.nix
