@@ -1,5 +1,6 @@
 theme = Cobalt Next Dark
 
+copy-on-select = true
 cursor-style = bar
 font-size = 16
 fullscreen = true
