@@ -21,6 +21,7 @@
     ./deno.nix
     ./direnv.nix
     ./fd.nix
+    ./fonts.nix
     ./fzf.nix
     ./gh.nix
     ./git.nix

@@ -2,6 +2,8 @@ theme = Cobalt Next Dark
 
 copy-on-select = true
 cursor-style = bar
+font-family = Hack Nerd Font Mono
+font-family = Hiragino Kaku Gothic ProN
 font-size = 16
 fullscreen = true
 macos-option-as-alt = true
