@@ -16,9 +16,11 @@
   };
 
   imports = [
+    ./bat.nix
     ./claude-code.nix
     ./deno.nix
     ./direnv.nix
+    ./fd.nix
     ./fzf.nix
     ./gh.nix
     ./git.nix
