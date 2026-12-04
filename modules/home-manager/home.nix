@@ -24,9 +24,9 @@
     ./fonts.nix
     ./fzf.nix
     ./gh.nix
+    ./ghostty.nix
     ./git.nix
     ./gnumake.nix
-    ./ghostty
     ./go.nix
     ./nodejs.nix
     ./pnpm.nix
