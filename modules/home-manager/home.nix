@@ -31,6 +31,7 @@
     ./nodejs.nix
     ./pnpm.nix
     ./protobuf.nix
+    ./starship.nix
     ./tree.nix
     ./zsh.nix
   ];
