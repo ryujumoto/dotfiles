@@ -8,13 +8,17 @@
     presets = [ "nerd-font-symbols" ];
 
     settings = {
-      add_newline = false;
+      add_newline = true;
 
       format = "$directory$git_branch$character";
 
-      character = {
-        success_symbol = "[➜](bold green)";
-        error_symbol = "[➜](bold red)";
+      directory = {
+        truncation_symbol = "…/";
+        truncate_to_repo = false;
+      };
+
+      git_branch = {
+        format = "[$symbol$branch(:$remote_branch)]($style) ";
       };
     };
   };
