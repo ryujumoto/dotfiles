@@ -14,7 +14,7 @@
 
     changeDirWidget = {
       command = "fd --type d --hidden --exclude .git";
-      options = [ "--preview 'ls -a --color=always {}'" ];
+      options = [ "--preview 'tree -C -L 2 {}'" ];
     };
 
     fileWidget = {
