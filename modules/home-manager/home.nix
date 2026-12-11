@@ -21,6 +21,7 @@
     ./delta.nix
     ./deno.nix
     ./direnv.nix
+    ./eza.nix
     ./fd.nix
     ./fonts.nix
     ./fzf.nix
