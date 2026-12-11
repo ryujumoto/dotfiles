@@ -33,6 +33,7 @@
     ./nodejs.nix
     ./pnpm.nix
     ./protobuf.nix
+    ./ripgrep.nix
     ./starship.nix
     ./tree.nix
     ./zsh.nix
