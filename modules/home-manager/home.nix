@@ -36,6 +36,7 @@
     ./ripgrep.nix
     ./starship.nix
     ./tree.nix
+    ./zoxide.nix
     ./zsh.nix
   ];
 
