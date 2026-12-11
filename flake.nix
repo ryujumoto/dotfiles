@@ -35,5 +35,7 @@
           home-manager.darwinModules.home-manager
         ];
       };
+
+      packages.${system}.default = self.darwinConfigurations."RyujunoMacBook-Air".system;
     };
 }
