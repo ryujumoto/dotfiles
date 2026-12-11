@@ -18,6 +18,7 @@
   imports = [
     ./bat.nix
     ./claude-code.nix
+    ./delta.nix
     ./deno.nix
     ./direnv.nix
     ./fd.nix
