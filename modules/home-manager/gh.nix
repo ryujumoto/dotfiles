@@ -1,5 +1,9 @@
 { pkgs, ... }:
 
 {
-  home.packages = with pkgs; [ gh ];
+  programs.gh = {
+    enable = true;
+
+    extensions = [ pkgs.gh-actions-lock ];
+  };
 }
