@@ -9,7 +9,12 @@
         name = "ryujumoto";
         email = "pinebook0911@gmail.com";
       };
-      init.defaultBranch = "main";
+      init = {
+        defaultBranch = "main";
+      };
+      log = {
+        date = "iso-local";
+      };
     };
   };
 }
