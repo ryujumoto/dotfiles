@@ -10,9 +10,6 @@
     history = {
       ignoreAllDups = true;
     };
-    sessionVariables = {
-      EDITOR = "vim";
-    };
     syntaxHighlighting = {
       enable = true;
     };

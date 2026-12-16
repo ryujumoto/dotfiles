@@ -31,6 +31,7 @@
     ./gnumake.nix
     ./go.nix
     ./lazygit.nix
+    ./neovim.nix
     ./nodejs.nix
     ./pnpm.nix
     ./protobuf.nix
