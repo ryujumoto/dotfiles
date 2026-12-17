@@ -7,5 +7,18 @@
     viAlias = true;
     vimAlias = true;
     vimdiffAlias = true;
+
+    # Plugins are pinned by flake.lock. Configuration lives in ./neovim/lua.
+    plugins = with pkgs.vimPlugins; [
+      nightfox-nvim
+    ];
+
+    initLua = ''
+      require("user")
+    '';
   };
+
+  # Symlink outside the Nix store so Lua edits apply without a rebuild.
+  xdg.configFile."nvim/lua".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/modules/home-manager/neovim/lua";
 }
