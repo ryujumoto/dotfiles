@@ -38,6 +38,7 @@ wk.setup({})
 wk.add({
   { "<leader>b", group = "Buffer" },
   { "<leader>f", group = "Find" },
+  { "<leader>h", group = "Hunk" },
 })
 
 -- Fuzzy finder: telescope with fzf's sorting algorithm
@@ -73,3 +74,23 @@ map("n", "<leader>fo", tb.oldfiles, { desc = "Find recent files" })
 map("n", "<leader>fr", tb.resume, { desc = "Resume last search" })
 map("n", "<leader>fh", tb.help_tags, { desc = "Find help" })
 map("n", "<leader>gs", tb.git_status, { desc = "Git changed files" })
+
+-- Git: hunks in the sign column
+require("gitsigns").setup({
+  on_attach = function(bufnr)
+    local gs = require("gitsigns")
+
+    local function bmap(mode, lhs, rhs, desc)
+      map(mode, lhs, rhs, { buffer = bufnr, desc = desc })
+    end
+
+    bmap("n", "]h", function()
+      gs.nav_hunk("next")
+    end, "Next hunk")
+    bmap("n", "[h", function()
+      gs.nav_hunk("prev")
+    end, "Previous hunk")
+    bmap("n", "<leader>hp", gs.preview_hunk_inline, "Preview hunk")
+    bmap("n", "<leader>hb", gs.blame_line, "Blame line")
+  end,
+})
