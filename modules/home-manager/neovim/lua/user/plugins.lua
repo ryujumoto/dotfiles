@@ -1,0 +1,75 @@
+local map = vim.keymap.set
+
+-- Icons (Nerd Font), also served to plugins that expect nvim-web-devicons
+require("mini.icons").setup()
+MiniIcons.mock_nvim_web_devicons()
+
+-- Close buffers without collapsing the window layout
+require("mini.bufremove").setup()
+
+-- Buffer tabs along the top
+require("bufferline").setup({
+  options = {
+    close_command = function(bufnr)
+      MiniBufremove.delete(bufnr)
+    end,
+    diagnostics = "nvim_lsp",
+    show_buffer_close_icons = false,
+    always_show_bufferline = true,
+  },
+})
+map("n", "<S-h>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Previous buffer" })
+map("n", "<S-l>", "<cmd>BufferLineCycleNext<CR>", { desc = "Next buffer" })
+map("n", "<leader>bd", function()
+  MiniBufremove.delete()
+end, { desc = "Close buffer" })
+map("n", "<leader>bo", "<cmd>BufferLineCloseOthers<CR>", { desc = "Close other buffers" })
+map("n", "<leader>bp", "<cmd>BufferLineTogglePin<CR>", { desc = "Pin buffer" })
+map("n", "<leader>bj", "<cmd>BufferLinePick<CR>", { desc = "Jump to buffer" })
+map("n", "<leader>b[", "<cmd>BufferLineMovePrev<CR>", { desc = "Move buffer left" })
+map("n", "<leader>b]", "<cmd>BufferLineMoveNext<CR>", { desc = "Move buffer right" })
+for i = 1, 9 do
+  map("n", "<leader>" .. i, "<cmd>BufferLineGoToBuffer " .. i .. "<CR>", { desc = "Go to buffer " .. i })
+end
+
+-- Keymap hints
+local wk = require("which-key")
+wk.setup({})
+wk.add({
+  { "<leader>b", group = "Buffer" },
+  { "<leader>f", group = "Find" },
+})
+
+-- Fuzzy finder: telescope with fzf's sorting algorithm
+local telescope = require("telescope")
+telescope.setup({
+  defaults = {
+    sorting_strategy = "ascending",
+    layout_config = { prompt_position = "top" },
+  },
+  pickers = {
+    buffers = {
+      sort_mru = true,
+      ignore_current_buffer = true,
+    },
+    find_files = {
+      find_command = {
+        "fd", "--type", "f", "--type", "l", "--hidden", "--color", "never",
+        "--exclude", ".git",
+      },
+    },
+  },
+})
+telescope.load_extension("fzf")
+telescope.load_extension("ui-select")
+
+local tb = require("telescope.builtin")
+map("n", "<leader><leader>", tb.find_files, { desc = "Find files" })
+map("n", "<leader>ff", tb.find_files, { desc = "Find files" })
+map("n", "<leader>fg", tb.live_grep, { desc = "Grep in project" })
+map("n", "<leader>fw", tb.grep_string, { desc = "Grep word under cursor" })
+map("n", "<leader>fb", tb.buffers, { desc = "Find buffers" })
+map("n", "<leader>fo", tb.oldfiles, { desc = "Find recent files" })
+map("n", "<leader>fr", tb.resume, { desc = "Resume last search" })
+map("n", "<leader>fh", tb.help_tags, { desc = "Find help" })
+map("n", "<leader>gs", tb.git_status, { desc = "Git changed files" })

@@ -1,2 +1,3 @@
 require("user.options")
 require("user.colorscheme")
+require("user.plugins")

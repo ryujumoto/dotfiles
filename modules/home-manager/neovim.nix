@@ -10,7 +10,15 @@
 
     # Plugins are pinned by flake.lock. Configuration lives in ./neovim/lua.
     plugins = with pkgs.vimPlugins; [
+      bufferline-nvim
+      mini-bufremove
+      mini-icons
       nightfox-nvim
+      plenary-nvim
+      telescope-fzf-native-nvim
+      telescope-nvim
+      telescope-ui-select-nvim
+      which-key-nvim
     ];
 
     initLua = ''
