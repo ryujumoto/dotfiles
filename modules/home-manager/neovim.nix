@@ -16,6 +16,7 @@
       mini-icons
       nightfox-nvim
       plenary-nvim
+      statuscol-nvim
       telescope-fzf-native-nvim
       telescope-nvim
       telescope-ui-select-nvim
