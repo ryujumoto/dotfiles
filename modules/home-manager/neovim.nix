@@ -14,7 +14,9 @@
       gitsigns-nvim
       mini-bufremove
       mini-icons
+      neo-tree-nvim
       nightfox-nvim
+      nui-nvim
       plenary-nvim
       statuscol-nvim
       telescope-fzf-native-nvim

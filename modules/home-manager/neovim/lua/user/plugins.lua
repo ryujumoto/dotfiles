@@ -16,6 +16,10 @@ require("bufferline").setup({
     diagnostics = "nvim_lsp",
     show_buffer_close_icons = false,
     always_show_bufferline = true,
+    -- Keep tabs from sitting above the file explorer sidebar
+    offsets = {
+      { filetype = "neo-tree", text = "Explorer", highlight = "Directory", separator = true },
+    },
   },
 })
 map("n", "<S-h>", "<cmd>BufferLineCyclePrev<CR>", { desc = "Previous buffer" })
@@ -31,6 +35,19 @@ map("n", "<leader>b]", "<cmd>BufferLineMoveNext<CR>", { desc = "Move buffer righ
 for i = 1, 9 do
   map("n", "<leader>" .. i, "<cmd>BufferLineGoToBuffer " .. i .. "<CR>", { desc = "Go to buffer " .. i })
 end
+
+-- File explorer sidebar
+require("neo-tree").setup({
+  filesystem = {
+    follow_current_file = { enabled = true },
+    use_libuv_file_watcher = true,
+    filtered_items = {
+      hide_dotfiles = false,
+      never_show = { ".git" },
+    },
+  },
+})
+map("n", "<leader>e", "<cmd>Neotree toggle<CR>", { desc = "Toggle file explorer" })
 
 -- Keymap hints
 local wk = require("which-key")
@@ -98,6 +115,7 @@ require("gitsigns").setup({
 -- Status column: diagnostics | line number | git hunk bar.
 local scb = require("statuscol.builtin")
 require("statuscol").setup({
+  ft_ignore = { "neo-tree" },
   segments = {
     { sign = { namespace = { "diagnostic" }, maxwidth = 1, colwidth = 2, auto = true } },
     { text = { scb.lnumfunc } },
