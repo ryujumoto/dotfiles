@@ -10,6 +10,7 @@
 
     # Plugins are pinned by flake.lock. Configuration lives in ./neovim/lua.
     plugins = with pkgs.vimPlugins; [
+      auto-session
       bufferline-nvim
       gitsigns-nvim
       mini-bufremove

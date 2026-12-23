@@ -38,6 +38,7 @@ o.wildoptions:append("fuzzy")
 o.undofile = true
 o.swapfile = false
 o.confirm = true
+o.sessionoptions:append("globals")
 
 -- Behavior
 o.clipboard = "unnamedplus"
