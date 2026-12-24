@@ -53,8 +53,6 @@ map("n", "<leader>e", "<cmd>Neotree toggle<CR>", { desc = "Toggle file explorer"
 -- Sessions: save open buffers per directory on exit, restore on plain `nvim`
 require("auto-session").setup({
   suppressed_dirs = { "~/", "~/Downloads", "/" },
-  -- A restored neo-tree window comes back empty, so leave it out
-  pre_save_cmds = { "Neotree close" },
 })
 map("n", "<leader>sr", "<cmd>AutoSession search<CR>", { desc = "Find session" })
 map("n", "<leader>sd", "<cmd>AutoSession delete<CR>", { desc = "Delete session for cwd" })
