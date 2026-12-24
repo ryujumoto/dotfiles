@@ -63,8 +63,10 @@ map("n", "<leader>sd", "<cmd>AutoSession delete<CR>", { desc = "Delete session f
 local wk = require("which-key")
 wk.setup({})
 wk.add({
+--   { "<leader>a", group = "AI (Claude Code)" },
   { "<leader>b", group = "Buffer" },
   { "<leader>f", group = "Find" },
+  -- { "<leader>g", group = "Git" },
   { "<leader>h", group = "Hunk" },
   { "<leader>s", group = "Session" },
 })
@@ -99,9 +101,12 @@ map("n", "<leader>fg", tb.live_grep, { desc = "Grep in project" })
 map("n", "<leader>fw", tb.grep_string, { desc = "Grep word under cursor" })
 map("n", "<leader>fb", tb.buffers, { desc = "Find buffers" })
 map("n", "<leader>fo", tb.oldfiles, { desc = "Find recent files" })
+-- map("n", "<leader>fd", tb.diagnostics, { desc = "Find diagnostics" })
+-- map("n", "<leader>fs", tb.lsp_document_symbols, { desc = "Find symbols in file" })
 map("n", "<leader>fr", tb.resume, { desc = "Resume last search" })
 map("n", "<leader>fh", tb.help_tags, { desc = "Find help" })
 map("n", "<leader>gs", tb.git_status, { desc = "Git changed files" })
+map("n", "grr", tb.lsp_references, { desc = "References" })
 
 -- Git: hunks in the sign column
 require("gitsigns").setup({
@@ -134,3 +139,44 @@ require("statuscol").setup({
     { text = { " " } },
   },
 })
+
+-- -- Git: review everything an agent changed
+-- require("diffview").setup({})
+-- map("n", "<leader>gd", "<cmd>DiffviewOpen<CR>", { desc = "Diff working tree" })
+-- map("n", "<leader>gm", "<cmd>DiffviewOpen origin/HEAD...HEAD<CR>", { desc = "Diff branch vs default" })
+-- map("n", "<leader>gh", "<cmd>DiffviewFileHistory %<CR>", { desc = "File history" })
+-- map("n", "<leader>gq", "<cmd>DiffviewClose<CR>", { desc = "Close diff" })
+-- map("n", "<leader>gg", function()
+--   vim.cmd("tabnew | terminal lazygit")
+--   vim.cmd("startinsert")
+-- end, { desc = "lazygit" })
+
+-- -- Completion
+-- require("blink.cmp").setup({
+--   keymap = { preset = "default" },
+--   completion = { documentation = { auto_show = true } },
+--   signature = { enabled = true },
+-- })
+
+-- -- Formatting on save. Filetypes not listed fall back to the language server.
+-- require("conform").setup({
+--   formatters_by_ft = {
+--     go = { "goimports" },
+--     lua = { "stylua" },
+--     nix = { "nixfmt" },
+--     proto = { "buf" },
+--   },
+--   format_on_save = { timeout_ms = 1000, lsp_format = "fallback" },
+-- })
+-- map({ "n", "v" }, "<leader>cf", function()
+--   require("conform").format({ lsp_format = "fallback" })
+-- end, { desc = "Format" })
+
+-- -- Claude Code IDE integration. Run `claude` in another Ghostty split, then `/ide`.
+-- require("claudecode").setup({
+--   terminal = { provider = "none" },
+-- })
+-- map("v", "<leader>as", "<cmd>ClaudeCodeSend<CR>", { desc = "Send selection" })
+-- map("n", "<leader>ab", "<cmd>ClaudeCodeAdd %<CR>", { desc = "Add buffer" })
+-- map("n", "<leader>aa", "<cmd>ClaudeCodeDiffAccept<CR>", { desc = "Accept diff" })
+-- map("n", "<leader>ad", "<cmd>ClaudeCodeDiffDeny<CR>", { desc = "Deny diff" })
