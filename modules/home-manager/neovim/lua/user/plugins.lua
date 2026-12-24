@@ -151,12 +151,12 @@ require("statuscol").setup({
 --   vim.cmd("startinsert")
 -- end, { desc = "lazygit" })
 
--- -- Completion
--- require("blink.cmp").setup({
---   keymap = { preset = "default" },
---   completion = { documentation = { auto_show = true } },
---   signature = { enabled = true },
--- })
+-- Completion
+require("blink.cmp").setup({
+  keymap = { preset = "super-tab" },
+  completion = { documentation = { auto_show = true } },
+  signature = { enabled = true },
+})
 
 -- -- Formatting on save. Filetypes not listed fall back to the language server.
 -- require("conform").setup({
