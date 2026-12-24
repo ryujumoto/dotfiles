@@ -102,6 +102,7 @@ map("n", "<leader>fo", tb.oldfiles, { desc = "Find recent files" })
 map("n", "<leader>fr", tb.resume, { desc = "Resume last search" })
 map("n", "<leader>fh", tb.help_tags, { desc = "Find help" })
 map("n", "<leader>gs", tb.git_status, { desc = "Git changed files" })
+map("n", "grr", tb.lsp_references, { desc = "References" })
 
 -- Git: hunks in the sign column
 require("gitsigns").setup({

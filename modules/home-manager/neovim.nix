@@ -8,15 +8,22 @@
     vimAlias = true;
     vimdiffAlias = true;
 
+    # Language servers and formatters, available only inside Neovim.
+    extraPackages = with pkgs; [
+      vtsls
+    ];
+
     # Plugins are pinned by flake.lock. Configuration lives in ./neovim/lua.
     plugins = with pkgs.vimPlugins; [
       auto-session
+      blink-cmp
       bufferline-nvim
       gitsigns-nvim
       mini-bufremove
       mini-icons
       neo-tree-nvim
       nightfox-nvim
+      nvim-lspconfig
       nui-nvim
       plenary-nvim
       statuscol-nvim
