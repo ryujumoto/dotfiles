@@ -135,3 +135,10 @@ require("statuscol").setup({
     { text = { " " } },
   },
 })
+
+-- Completion
+require("blink.cmp").setup({
+  keymap = { preset = "super-tab" },
+  completion = { documentation = { auto_show = true } },
+  signature = { enabled = true },
+})
