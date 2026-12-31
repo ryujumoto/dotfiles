@@ -14,6 +14,7 @@ require("bufferline").setup({
       MiniBufremove.delete(bufnr)
     end,
     diagnostics = "nvim_lsp",
+    numbers = "ordinal",
     show_buffer_close_icons = false,
     always_show_bufferline = true,
     -- Keep tabs from sitting above the file explorer sidebar
@@ -33,7 +34,9 @@ map("n", "<leader>bj", "<cmd>BufferLinePick<CR>", { desc = "Jump to buffer" })
 map("n", "<leader>b[", "<cmd>BufferLineMovePrev<CR>", { desc = "Move buffer left" })
 map("n", "<leader>b]", "<cmd>BufferLineMoveNext<CR>", { desc = "Move buffer right" })
 for i = 1, 9 do
-  map("n", "<leader>" .. i, "<cmd>BufferLineGoToBuffer " .. i .. "<CR>", { desc = "Go to buffer " .. i })
+  map("n", "<leader>" .. i, function()
+    require("bufferline").go_to(i, true)
+  end, { desc = "Go to buffer " .. i })
 end
 
 -- File explorer sidebar
