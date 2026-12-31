@@ -53,8 +53,6 @@ map("n", "<leader>e", "<cmd>Neotree toggle<CR>", { desc = "Toggle file explorer"
 -- Sessions: save open buffers per directory on exit, restore on plain `nvim`
 require("auto-session").setup({
   suppressed_dirs = { "~/", "~/Downloads", "/" },
-  -- A restored neo-tree window comes back empty, so leave it out
-  pre_save_cmds = { "Neotree close" },
 })
 map("n", "<leader>sr", "<cmd>AutoSession search<CR>", { desc = "Find session" })
 map("n", "<leader>sd", "<cmd>AutoSession delete<CR>", { desc = "Delete session for cwd" })
@@ -102,6 +100,7 @@ map("n", "<leader>fo", tb.oldfiles, { desc = "Find recent files" })
 map("n", "<leader>fr", tb.resume, { desc = "Resume last search" })
 map("n", "<leader>fh", tb.help_tags, { desc = "Find help" })
 map("n", "<leader>gs", tb.git_status, { desc = "Git changed files" })
+map("n", "grr", tb.lsp_references, { desc = "References" })
 
 -- Git: hunks in the sign column
 require("gitsigns").setup({
@@ -133,4 +132,11 @@ require("statuscol").setup({
     { sign = { namespace = { "gitsigns" }, maxwidth = 1, colwidth = 1, wrap = true } },
     { text = { " " } },
   },
+})
+
+-- Completion
+require("blink.cmp").setup({
+  keymap = { preset = "super-tab" },
+  completion = { documentation = { auto_show = true } },
+  signature = { enabled = true },
 })

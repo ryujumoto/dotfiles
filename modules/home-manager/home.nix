@@ -23,6 +23,7 @@
     ./direnv.nix
     ./eza.nix
     ./fd.nix
+    ./ffmpeg.nix
     ./fonts.nix
     ./fzf.nix
     ./gh.nix
